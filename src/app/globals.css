@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Variables ──────────────────────────────────────── */
+:root {
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --nav-h: 5rem;
+}
+
+/* ─── Reset & Base ───────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: #0b0b0f;
+  color: #FAFAFA;
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior-y: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar { width: 0; height: 0; }
+
+/* ─── Selection ──────────────────────────────────────────── */
+::selection { background: rgba(255,107,0,0.3); color: #FAFAFA; }
+
+/* ─── App shell — centers to 430px (phone width) ────────── */
+.app-shell {
+  min-height: 100dvh;
+  max-width: 430px;
+  margin: 0 auto;
+  position: relative;
+  background: #0b0b0f;
+}
+
+/* ─── Safe area helpers ──────────────────────────────────── */
+.pb-nav { padding-bottom: calc(var(--nav-h) + var(--sab) + 1.5rem); }
+.pt-safe { padding-top: calc(var(--sat) + 1rem); }
+
+/* ─── Shimmer skeleton ───────────────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.04) 0%,
+    rgba(255,255,255,0.09) 50%,
+    rgba(255,255,255,0.04) 100%
+  );
+  background-size: 400px 100%;
+  animation: shimmer 1.8s linear infinite;
+  border-radius: 1.25rem;
+}
+
+/* ─── Orange card ────────────────────────────────────────── */
+.card-orange {
+  background: linear-gradient(160deg, #FF6B00 0%, #FF9500 100%);
+  box-shadow: 0 8px 40px rgba(255,107,0,0.28), 0 2px 8px rgba(0,0,0,0.4);
+}
+.card-orange-dim {
+  background: linear-gradient(160deg, #B34B00 0%, #CC6A00 100%);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+/* ─── Dark card ──────────────────────────────────────────── */
+.card-dark { background: #1c1c1e; box-shadow: 0 2px 16px rgba(0,0,0,0.5); }
+
+/* ─── Glass bottom nav ───────────────────────────────────── */
+.glass-nav {
+  background: rgba(15,15,18,0.88);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-top: 1px solid rgba(255,255,255,0.07);
+  box-shadow: 0 -8px 32px rgba(0,0,0,0.5);
+}
+
+/* ─── Tap scale (haptic-like) ────────────────────────────── */
+.tap-scale {
+  transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.tap-scale:active { transform: scale(0.96); }
+
+/* ─── Sheet overlay ──────────────────────────────────────── */
+.sheet-overlay {
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* ─── Bottom sheet ───────────────────────────────────────── */
+.sheet-panel {
+  background: #1c1c1e;
+  border-top-left-radius: 1.5rem;
+  border-top-right-radius: 1.5rem;
+  box-shadow: 0 -12px 48px rgba(0,0,0,0.8);
+}
+
+/* ─── Radix Slider ───────────────────────────────────────── */
+[data-radix-slider-thumb] {
+  width: 22px; height: 22px;
+  background: #FF6B00;
+  border: 3px solid #0b0b0f;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(255,107,0,0.35);
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+[data-radix-slider-thumb]:hover,
+[data-radix-slider-thumb]:focus { transform: scale(1.2); box-shadow: 0 0 0 8px rgba(255,107,0,0.15); outline: none; }
+[data-radix-slider-track] { background: rgba(255,255,255,0.1); height: 4px; border-radius: 99px; }
+[data-radix-slider-range] { background: linear-gradient(90deg, #FF6B00, #FF9500); border-radius: 99px; }
+
+/* ─── Input time ─────────────────────────────────────────── */
+input[type='time']::-webkit-calendar-picker-indicator { filter: invert(0.4); }
+
+/* ─── Recharts ───────────────────────────────────────────── */
+.recharts-cartesian-axis-tick text { fill: rgba(255,255,255,0.3) !important; font-size: 11px !important; }
+.recharts-default-tooltip {
+  background: #252528 !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  border-radius: 0.75rem !important;
+  font-size: 12px !important;
+}
+
+/* ─── Markdown ───────────────────────────────────────────── */
+.markdown h1, .markdown h2, .markdown h3 { color: #FAFAFA; margin: 1.25rem 0 0.5rem; font-weight: 700; }
+.markdown h1 { font-size: 1.375rem; }
+.markdown h2 { font-size: 1.125rem; }
+.markdown h3 { font-size: 1rem; }
+.markdown p { color: rgba(255,255,255,0.6); line-height: 1.7; margin-bottom: 0.875rem; }
+.markdown ul, .markdown ol { color: rgba(255,255,255,0.6); margin: 0.75rem 0 0.75rem 1.25rem; }
+.markdown li { margin-bottom: 0.3rem; }
+.markdown code { background: rgba(255,255,255,0.08); padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.8em; color: #FF8D00; }
+.markdown pre { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); padding: 1rem; border-radius: 0.75rem; overflow-x: auto; }
+.markdown blockquote { border-left: 3px solid #FF6B00; padding-left: 1rem; color: rgba(255,255,255,0.4); font-style: italic; margin: 1rem 0; }
+.markdown hr { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 1.5rem 0; }
+
+/* ─── Animations ─────────────────────────────────────────── */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes scaleIn { from { transform: scale(0.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes bounceSm { 0% { transform: scale(1); } 40% { transform: scale(0.93); } 100% { transform: scale(1); } }
+
+.animate-fade-in { animation: fadeIn 0.35s ease-out; }
+.animate-slide-up { animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+.animate-scale-in { animation: scaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+.animate-bounce-sm { animation: bounceSm 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
